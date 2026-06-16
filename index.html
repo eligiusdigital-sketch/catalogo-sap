@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intranet de Compras - Consulta SAP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">ADMOSA Compras</div>
+        <div class="nav-tabs">
+          <button class="nav-btn active" id="btnTabMateriales">
+            📦 Catálogo de Materiales
+          </button>
+          <button class="nav-btn" id="btnTabCompradores">
+            👥 Directorio de Compradores
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="app-container">
+      <main class="main-content tab-view active" id="viewMateriales">
+        <header class="catalog-header">
+          <div class="default-logo">SAP</div>
+          <div class="header-text">
+            <h1>Catálogo Técnico de Materiales</h1>
+            <p>Módulo de consulta automatizado desde Excel Local (.xlsx)</p>
+          </div>
+        </header>
+
+        <section class="search-bar-container">
+          <div class="input-group search-box">
+            <label for="txtBuscar">Buscar por nombre</label>
+            <input
+              type="text"
+              id="txtBuscar"
+              placeholder="Escribe las primeras letras (ej: Mouse)..."
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="selCategoria">1. Categoría</label>
+            <select id="selCategoria">
+              <option value="todos">Cargando categorías...</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="selGrupo">2. Grupo de Artículos</label>
+            <select id="selGrupo" disabled>
+              <option value="todos">-- Selecciona categoría --</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="catalog-grid" id="catalogGrid">
+          <div class="no-results-msg">
+            Procesando base de datos Excel local...
+          </div>
+        </section>
+      </main>
+
+      <main class="main-content tab-view" id="viewCompradores">
+        <header class="catalog-header">
+          <div class="default-logo" style="background-color: #0284c7">DIR</div>
+          <div class="header-text">
+            <h1>Directorio Especializado de Compras</h1>
+            <p>
+              Asignación de Compradores y Supervisores por Categoría de Compra
+            </p>
+          </div>
+        </header>
+
+        <section class="buyers-grid" id="buyersGrid">
+          <div class="no-results-msg">
+            Cargando directorio de colaboradores...
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+      <div class="modal-content-split">
+        <button class="modal-close-btn" id="closeModalBtn">&times;</button>
+
+        <div class="modal-left-pane" id="modalImageContainer"></div>
+
+        <div class="modal-right-pane">
+          <div class="modal-body-scroll">
+            <div class="modal-badges">
+              <span id="modalBadgeCat" class="badge-c"></span>
+              <span id="modalBadgeGrp" class="badge-g"></span>
+            </div>
+
+            <h2 class="modal-title" id="modalTitle"></h2>
+
+            <div class="modal-meta-vertical">
+              <div class="modal-meta-item">
+                <strong>Código de Material</strong
+                ><span id="modalSpecCodigo"></span>
+              </div>
+              <div class="modal-meta-item">
+                <strong>Unidad de Medida</strong
+                ><span id="modalSpecUnidad"></span>
+              </div>
+              <div class="modal-meta-item">
+                <strong>Grupo de Artículos</strong
+                ><span id="modalSpecGrupo"></span>
+              </div>
+            </div>
+
+            <div class="modal-description-box">
+              <h4>Descripción Técnica</h4>
+              <p class="modal-description-text" id="modalDescription"></p>
+            </div>
+          </div>
+
+          <div class="modal-footer-sticky">
+            <button class="btn-copiar-grande" id="btnCopiarGrande">
+              Copiar Código para SAP
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
